@@ -1,0 +1,13 @@
+{
+  "name": "wax-contract-table-migrations-and-versioning",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Educational WAX/Antelope C++ table migrations and schema versioning",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
