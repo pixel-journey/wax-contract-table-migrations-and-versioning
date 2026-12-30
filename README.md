@@ -15,6 +15,8 @@ Antelope stores multi-index rows as raw binary blobs serialized in exact struct 
 3. **Paginated Cursor Batches (`migratebatch(max_rows)`)**: Moves `1..50` rows per transaction from `itemsv1` to `itemsv2`, computes new fields (`tier`, `updated_at`), and immediately `erase()`s each migrated `v1` row so RAM stays bounded and transactions never exceed the 30ms CPU deadline.
 4. **Completion Gate (`finishmig`)**: Refuses to flip `schema_version = 2` until `itemsv1.begin() == itemsv1.end()`.
 
+`9999` points is tier `2`. `10000` is tier `3`. The cut is `>=`, so one point under the line does not round up. [TIER-IS-THE-FLOOR.md](TIER-IS-THE-FLOOR.md).
+
 ## Running Tests & Compilation
 
 ```bash
